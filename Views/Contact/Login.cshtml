@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Inbox login";
+}
+<section class="section">
+    <div class="container narrow reveal">
+        <h1 class="section-title">Message Inbox</h1>
+        <p class="muted">Enter the admin password to read messages sent through the contact form.</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-error">@ViewBag.Error</div>
+        }
+
+        <form asp-controller="Contact" asp-action="Login" method="post" class="contact-form login-form">
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-control" autofocus />
+            </div>
+            <button type="submit" class="btn btn-primary">Sign in</button>
+            <a href="/" class="btn btn-outline">Back home</a>
+        </form>
+    </div>
+</section>

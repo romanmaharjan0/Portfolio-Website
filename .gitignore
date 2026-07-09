@@ -1,0 +1,29 @@
+## .NET build output
+bin/
+obj/
+out/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## SQLite database (regenerated + seeded on startup)
+*.db
+*.db-shm
+*.db-wal
+
+## Secrets — never commit real credentials
+appsettings.*.local.json
+secrets.json
+
+## OS files
+.DS_Store
+Thumbs.db

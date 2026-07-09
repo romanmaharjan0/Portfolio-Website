@@ -1,0 +1,58 @@
+@model List<RomanPortfolio.Models.ContactMessage>
+@{
+    ViewData["Title"] = "Inbox";
+    var unread = Model.Count(m => !m.IsRead);
+}
+<section class="section">
+    <div class="container reveal">
+        <div class="inbox-head">
+            <div>
+                <h1 class="section-title">Message Inbox</h1>
+                <p class="muted">@Model.Count message(s) · @unread unread</p>
+            </div>
+            <a href="/Contact/Logout" class="btn btn-outline">Log out</a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <p class="muted">No messages yet. When someone uses the contact form, their message will appear here.</p>
+            </div>
+        }
+        else
+        {
+            <div class="inbox">
+                @foreach (var m in Model)
+                {
+                    <article class="msg @(m.IsRead ? "read" : "unread")">
+                        <div class="msg-head">
+                            <div>
+                                <h3>@m.Subject</h3>
+                                <p class="muted small">
+                                    From <strong>@m.Name</strong> ·
+                                    <a href="mailto:@m.Email">@m.Email</a> ·
+                                    @m.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")
+                                </p>
+                            </div>
+                            @if (!m.IsRead)
+                            {
+                                <span class="dot" title="Unread"></span>
+                            }
+                        </div>
+                        <p class="msg-body">@m.Message</p>
+                        <div class="msg-actions">
+                            <a href="mailto:@m.Email?subject=RE: @m.Subject" class="btn btn-outline btn-sm">Reply</a>
+                            @if (!m.IsRead)
+                            {
+                                <form asp-controller="Contact" asp-action="MarkRead" method="post" class="inline">
+                                    <input type="hidden" name="id" value="@m.Id" />
+                                    <button type="submit" class="btn btn-primary btn-sm">Mark as read</button>
+                                </form>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>

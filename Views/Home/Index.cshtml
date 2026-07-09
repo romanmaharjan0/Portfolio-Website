@@ -1,0 +1,277 @@
+@model PortfolioViewModel
+@{
+    ViewData["Profile"] = Model.Profile;
+    var p = Model.Profile;
+    var techCount = Model.SkillCategories.Where(s => !s.IsSoftSkill).SelectMany(s => s.Items).Distinct().Count();
+}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="container hero-inner reveal @(string.IsNullOrEmpty(p.HeroImage) ? "" : "has-photo")">
+        <div class="hero-text">
+            <p class="hero-eyebrow">Hello, I'm</p>
+            <h1 class="hero-name">@p.FullName</h1>
+            <h2 class="hero-headline">@p.Headline</h2>
+            <p class="hero-summary">@p.Summary</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#projects">View my work</a>
+                <a class="btn btn-outline" href="#contact">Get in touch</a>
+                @if (!string.IsNullOrEmpty(p.GithubUrl))
+                {
+                    <a class="btn btn-outline" href="@p.GithubUrl" target="_blank" rel="noopener">GitHub ↗</a>
+                }
+            </div>
+            <ul class="hero-meta">
+                <li>@p.Location</li>
+                <li><a href="tel:@p.Phone">@p.Phone</a></li>
+                <li><a href="mailto:@p.Email">@p.Email</a></li>
+            </ul>
+        </div>
+        @if (!string.IsNullOrEmpty(p.HeroImage))
+        {
+            <div class="hero-photo">
+                <img src="@p.HeroImage" alt="@p.FullName"
+                     onerror="this.closest('.hero-photo').style.display='none';" />
+            </div>
+        }
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="container stats-grid reveal">
+        <div class="stat">
+            <span class="stat-num" data-target="@Model.Projects.Count">0</span>
+            <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat">
+            <span class="stat-num" data-target="@techCount">0</span>
+            <span class="stat-label">Technologies</span>
+        </div>
+        <div class="stat">
+            <span class="stat-num" data-target="@Model.Certifications.Count">0</span>
+            <span class="stat-label">Certifications</span>
+        </div>
+        <div class="stat">
+            <span class="stat-num" data-target="@Model.Experience.Count">0</span>
+            <span class="stat-label">Roles</span>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="about" class="section section-alt">
+    <div class="container reveal">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            @foreach (var e in Model.Education)
+            {
+                <div class="timeline-item">
+                    <div class="timeline-head">
+                        <h3>@e.Degree</h3>
+                        <span class="badge">@e.Period</span>
+                    </div>
+                    <p class="muted">@e.Institution@(string.IsNullOrEmpty(e.Board) ? "" : " · " + e.Board)</p>
+                    <p class="muted small">@e.Location</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+    <div class="container reveal">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+            @foreach (var x in Model.Experience)
+            {
+                <div class="timeline-item">
+                    <div class="timeline-head">
+                        <h3>@x.Role <span class="at">@@ @x.Company</span></h3>
+                        <span class="badge">@x.Period</span>
+                    </div>
+                    <ul class="bullets">
+                        @foreach (var r in x.Responsibilities)
+                        {
+                            <li>@r</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section section-alt">
+    <div class="container reveal">
+        <h2 class="section-title">Projects</h2>
+        <div class="cards">
+            @foreach (var proj in Model.Projects)
+            {
+                <article class="card">
+                    <div class="card-top">
+                        <span class="tag">@proj.Category</span>
+                        @if (!string.IsNullOrEmpty(proj.GithubUrl))
+                        {
+                            <a class="card-link" href="@proj.GithubUrl" target="_blank" rel="noopener">GitHub ↗</a>
+                        }
+                    </div>
+                    <h3>@proj.Name</h3>
+                    <p class="muted">@proj.Description</p>
+                    <div class="chips">
+                        @foreach (var t in proj.Technologies)
+                        {
+                            <span class="chip">@t</span>
+                        }
+                    </div>
+                    @if (proj.Skills.Any())
+                    {
+                        <details class="skills-details">
+                            <summary>Skills demonstrated</summary>
+                            <ul class="bullets small">
+                                @foreach (var s in proj.Skills)
+                                {
+                                    <li>@s</li>
+                                }
+                            </ul>
+                        </details>
+                    }
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies" class="section">
+    <div class="container reveal">
+        <h2 class="section-title">Beyond the Code</h2>
+        <p class="section-lead muted">Life outside the editor — the things that keep me curious and balanced.</p>
+        <div class="hobbies">
+            @foreach (var h in Model.Hobbies)
+            {
+                <article class="hobby" style="--accent:@h.Accent">
+                    <div class="hobby-head">
+                        <span class="hobby-icon">@h.Icon</span>
+                        <h3>@h.Name</h3>
+                    </div>
+                    <p class="muted">@h.Description</p>
+                    <div class="gallery">
+                        @foreach (var img in h.Images)
+                        {
+                            <div class="gallery-tile" style="--accent:@h.Accent">
+                                <img src="@img" alt="@h.Name" loading="lazy"
+                                     onerror="this.style.display='none';this.parentElement.classList.add('missing');" />
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section section-alt">
+    <div class="container reveal">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+            @foreach (var cat in Model.SkillCategories)
+            {
+                <div class="skill-block @(cat.IsSoftSkill ? "soft" : "")">
+                    <h3>@cat.Name</h3>
+                    <div class="chips">
+                        @foreach (var item in cat.Items)
+                        {
+                            <span class="chip">@item</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <h2 class="section-title mt">Training &amp; Certifications</h2>
+        <div class="chips">
+            @foreach (var c in Model.Certifications)
+            {
+                <span class="chip chip-lg">@c.Name <em>@c.Issuer</em></span>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+    <div class="container contact-inner reveal">
+        <div class="contact-left">
+            <h2 class="section-title">Get in touch</h2>
+            <p class="muted">Have a project, a question, or just want to say hi? Send me a message — it goes straight to my inbox.</p>
+
+            @if (TempData["ContactSuccess"] != null)
+            {
+                <div class="alert alert-success">@TempData["ContactSuccess"]</div>
+            }
+
+            <form asp-controller="Contact" asp-action="Submit" method="post" class="contact-form">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Contact.Name">Name</label>
+                        <input asp-for="Contact.Name" class="form-control" placeholder="Your name" />
+                        <span asp-validation-for="Contact.Name" class="field-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Contact.Email">Email</label>
+                        <input asp-for="Contact.Email" class="form-control" placeholder="you@example.com" />
+                        <span asp-validation-for="Contact.Email" class="field-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Contact.Subject">Subject</label>
+                    <input asp-for="Contact.Subject" class="form-control" placeholder="What's this about?" />
+                    <span asp-validation-for="Contact.Subject" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Contact.Message">Message</label>
+                    <textarea asp-for="Contact.Message" class="form-control" rows="5" placeholder="Write your message…"></textarea>
+                    <span asp-validation-for="Contact.Message" class="field-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send message</button>
+            </form>
+
+            <ul class="contact-list">
+                <li><strong>Email:</strong> <a href="mailto:@p.Email">@p.Email</a></li>
+                <li><strong>Phone:</strong> <a href="tel:@p.Phone">@p.Phone</a></li>
+                <li><strong>Location:</strong> @p.Location</li>
+            </ul>
+        </div>
+
+        @if (Model.References.Any())
+        {
+            <div class="contact-right">
+                <h2 class="section-title">References</h2>
+                @foreach (var r in Model.References)
+                {
+                    <div class="reference">
+                        <h3>@r.Name</h3>
+                        <p class="muted">@r.Position, @r.Company</p>
+                        <p class="muted small"><a href="mailto:@r.Email">@r.Email</a></p>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@if (TempData["ScrollTo"] as string == "contact")
+{
+    <script>window.addEventListener('load', function () { location.hash = '#contact'; });</script>
+}
