@@ -17,7 +17,7 @@ public static class SeedData
             Email = "roman.maharjan999@gmail.com",
             Location = "Bramhatole, Teku, Kathmandu",
             GithubUrl = "https://github.com/romanmaharjan0",
-            HeroImage = "/photos/20250809_064017-ANIMATION.gif",
+            HeroImage = "/images/hobbies/20250809_064017-ANIMATION.gif",
             Summary =
                 "Motivated and results-driven developer seeking a challenging role as a programmer " +
                 "specializing in .NET and Python. Possessing a strong foundation in C#, ASP.NET, and " +
@@ -256,8 +256,8 @@ public static class SeedData
                     "staying calm under pressure — the same mindset I bring to shipping software.",
                 Images = new List<string>
                 {
-                    "/photos/FB_IMG_1766667737377.jpg",
-                    "/photos/FB_IMG_1720430888215.jpg"
+                    "/images/hobbies/FB_IMG_1766667737377.jpg",
+                    "/images/hobbies/FB_IMG_1720430888215.jpg"
                 }
             },
             new Hobby
@@ -271,7 +271,7 @@ public static class SeedData
                     "on the fly keeps me competitive, agile, and always working better as part of a team.",
                 Images = new List<string>
                 {
-                    "/photos/FB_IMG_1688827108221.jpg"
+                    "/images/hobbies/FB_IMG_1688827108221.jpg"
                 }
             },
             new Hobby
@@ -286,9 +286,9 @@ public static class SeedData
                     "and come back with fresh perspective.",
                 Images = new List<string>
                 {
-                    "/photos/20250809_064017-ANIMATION.gif",
-                    "/photos/Screenshot_20231112-163005_Instagram.jpg",
-                    "/photos/20250619_090346.jpg"
+                    "/images/hobbies/20250809_064017-ANIMATION.gif",
+                    "/images/hobbies/Screenshot_20231112-163005_Instagram.jpg",
+                    "/images/hobbies/20250619_090346.jpg"
                 }
             }
         );

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using RomanPortfolio.Data;
@@ -8,9 +9,22 @@ var builder = WebApplication.CreateBuilder(args);
 // MVC
 builder.Services.AddControllersWithViews();
 
-// EF Core + SQLite
+// EF Core + SQLite — store the database in App_Data using an absolute path so it
+// works on any host (shared hosting, containers) regardless of the working directory.
+var dataDir = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
+Directory.CreateDirectory(dataDir);
+var dbPath = Path.Combine(dataDir, "portfolio.db");
 builder.Services.AddDbContext<PortfolioContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("PortfolioDb")));
+    options.UseSqlite($"Data Source={dbPath}"));
+
+// Respect X-Forwarded-* headers from Cloudflare / the host's reverse proxy so
+// HTTPS redirects and generated URLs use the correct scheme (avoids redirect loops).
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 
 // Application services
 builder.Services.AddScoped<IPortfolioService, PortfolioService>();
@@ -52,6 +66,8 @@ using (var scope = app.Services.CreateScope())
 
     SeedData.Initialize(db);
 }
+
+app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
 {
